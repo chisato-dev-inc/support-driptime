@@ -25,51 +25,60 @@
   p { margin: 0 0 12px; }
   a { color: var(--text); word-break: break-all; }
   .card { border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; background: var(--card); }
-  hr { border: 0; border-top: 1px solid var(--line); margin: 56px 0 40px; }
   footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+
+  /* 言語のピル(押すとその言語だけを出す)。JS が無いときは全部の言語を縦に並べる */
+  nav.lang { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 28px; }
+  .pill { display: inline-block; padding: 5px 12px; border: 1px solid var(--line); border-radius: 999px; font-size: 13px; font-weight: 700; text-decoration: none; color: var(--text); background: var(--bg); }
+  .pill[aria-current="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+  section + section { border-top: 1px solid var(--line); margin-top: 56px; padding-top: 40px; }
+  .js section { display: none; }
+  .js section.on { display: block; border-top: 0; margin-top: 0; padding-top: 0; }
 </style>
 </head>
 <body>
   <div class="wrap">
-    <p class="eyebrow">Driptime</p>
-    <h1>プライバシーポリシー</h1>
-    <p class="updated">最終更新日: 2026年11月23日</p>
-    <nav class="lang"><a href="#en">English</a> ・ <a href="#fr">Français</a> ・ <a href="#de">Deutsch</a> ・ <a href="#it">Italiano</a> ・ <a href="#es">Español</a> ・ <a href="#ko">한국어</a></nav>
+    <nav class="lang" aria-label="Language"><a class="pill" href="#ja" data-lang="ja" lang="ja">日本語</a><a class="pill" href="#en" data-lang="en" lang="en">English</a><a class="pill" href="#fr" data-lang="fr" lang="fr">Français</a><a class="pill" href="#de" data-lang="de" lang="de">Deutsch</a><a class="pill" href="#it" data-lang="it" lang="it">Italiano</a><a class="pill" href="#es" data-lang="es" lang="es">Español</a><a class="pill" href="#ko" data-lang="ko" lang="ko">한국어</a></nav>
 
-    <p>Driptime(以下「本アプリ」)は、残り時間を液体の量で見せるタイマーとポモドーロのアプリです。本アプリは、利用者のプライバシーを尊重し、その保護に努めます。本ポリシーは、本アプリが情報をどのように取り扱うかを説明します。</p>
+    <section data-lang="ja" lang="ja">
+      <p class="eyebrow">Driptime</p>
+      <h1>プライバシーポリシー</h1>
+      <p class="updated">最終更新日: 2026年11月23日</p>
 
-    <h2>1. 収集する情報</h2>
-    <p>本アプリはアカウント登録を必要とせず、氏名・メールアドレスなど、個人を特定する情報を収集しません。集中した時間の記録、タイマー、生まれた年と月、想定する寿命などの設定は、<strong>すべてお使いの端末の中にのみ保存</strong>され、開発者や外部のサーバーに送信されることはありません。</p>
+      <p>Driptime(以下「本アプリ」)は、残り時間を液体の量で見せるタイマーとポモドーロのアプリです。本アプリは、利用者のプライバシーを尊重し、その保護に努めます。本ポリシーは、本アプリが情報をどのように取り扱うかを説明します。</p>
 
-    <h2>2. 通知</h2>
-    <p>ポモドーロの区切りをお知らせするため、通知の許可を求めます。通知は端末の中で予約するもので、外部のサーバーを使いません。</p>
+      <h2>1. 収集する情報</h2>
+      <p>本アプリはアカウント登録を必要とせず、氏名・メールアドレスなど、個人を特定する情報を収集しません。集中した時間の記録、タイマー、生まれた年と月、想定する寿命などの設定は、<strong>すべてお使いの端末の中にのみ保存</strong>され、開発者や外部のサーバーに送信されることはありません。</p>
 
-    <h2>3. ウィジェットと Live Activity</h2>
-    <p>ホーム画面・ロック画面のウィジェットと Live Activity に残り時間を表示するため、表示に必要な情報を端末の中でアプリとウィジェットの間で受け渡します。外部に送信されることはありません。</p>
+      <h2>2. 通知</h2>
+      <p>ポモドーロの区切りをお知らせするため、通知の許可を求めます。通知は端末の中で予約するもので、外部のサーバーを使いません。</p>
 
-    <h2>4. 課金について</h2>
-    <p>アプリ内課金(Driptime Pro)は、App Store(Apple)を通じて処理されます。購入状態の管理のため第三者のサービス「RevenueCat」を利用しており、購入の取引情報と匿名の識別子が、Pro の機能を使えるようにするためにのみ処理されます。これらの情報が個人の特定や広告の目的に使われることはありません。詳しくは各社のプライバシーポリシーをご確認ください。</p>
-    <p class="card">
+      <h2>3. ウィジェットと Live Activity</h2>
+      <p>ホーム画面・ロック画面のウィジェットと Live Activity に残り時間を表示するため、表示に必要な情報を端末の中でアプリとウィジェットの間で受け渡します。外部に送信されることはありません。</p>
+
+      <h2>4. 課金について</h2>
+      <p>アプリ内課金(Driptime Pro)は、App Store(Apple)を通じて処理されます。購入状態の管理のため第三者のサービス「RevenueCat」を利用しており、購入の取引情報と匿名の識別子が、Pro の機能を使えるようにするためにのみ処理されます。これらの情報が個人の特定や広告の目的に使われることはありません。詳しくは各社のプライバシーポリシーをご確認ください。</p>
+      <p class="card">
       ・Apple: <a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a><br>
       ・RevenueCat: <a href="https://www.revenuecat.com/privacy/">https://www.revenuecat.com/privacy/</a>
-    </p>
+      </p>
 
-    <h2>5. 広告・トラッキング</h2>
-    <p>本アプリは広告を表示せず、利用者の行動を追跡(トラッキング)しません。アクセス解析のツールも使用していません。</p>
+      <h2>5. 広告・トラッキング</h2>
+      <p>本アプリは広告を表示せず、利用者の行動を追跡(トラッキング)しません。アクセス解析のツールも使用していません。</p>
 
-    <h2>6. 第三者への提供</h2>
-    <p>上記の課金の処理に必要な範囲を除き、本アプリが取得・保存する情報を、いかなる第三者にも提供・販売することはありません。</p>
+      <h2>6. 第三者への提供</h2>
+      <p>上記の課金の処理に必要な範囲を除き、本アプリが取得・保存する情報を、いかなる第三者にも提供・販売することはありません。</p>
 
-    <h2>7. お問い合わせ</h2>
-    <p>本ポリシーに関するご質問は、下記までご連絡ください。<br>
+      <h2>7. お問い合わせ</h2>
+      <p>本ポリシーに関するご質問は、下記までご連絡ください。<br>
       メール: <a href="mailto:chisato.dev.inc@gmail.com">chisato.dev.inc@gmail.com</a></p>
 
-    <h2>8. 改定</h2>
-    <p>本ポリシーは、必要に応じて改定されることがあります。重要な変更がある場合は、本ページ上で告知します。</p>
+      <h2>8. 改定</h2>
+      <p>本ポリシーは、必要に応じて改定されることがあります。重要な変更がある場合は、本ページ上で告知します。</p>
 
-    <hr>
+    </section>
 
-    <section id="en" lang="en">
+    <section data-lang="en" lang="en">
       <p class="eyebrow">Driptime</p>
       <h1>Privacy Policy</h1>
       <p class="updated">Last updated: November 23, 2026</p>
@@ -106,9 +115,8 @@
       <p>We may update this policy as needed. If there are significant changes, we will announce them on this page.</p>
     </section>
 
-    <hr>
 
-    <section id="fr" lang="fr">
+    <section data-lang="fr" lang="fr">
       <p class="eyebrow">Driptime</p>
       <h1>Politique de confidentialité</h1>
       <p class="updated">Dernière mise à jour : 23 novembre 2026</p>
@@ -146,9 +154,8 @@
       <p class="updated">En cas de différence entre les versions, la version japonaise fait foi.</p>
     </section>
 
-    <hr>
 
-    <section id="de" lang="de">
+    <section data-lang="de" lang="de">
       <p class="eyebrow">Driptime</p>
       <h1>Datenschutzerklärung</h1>
       <p class="updated">Zuletzt aktualisiert: 23. November 2026</p>
@@ -186,9 +193,8 @@
       <p class="updated">Bei Abweichungen zwischen den Sprachfassungen ist die japanische Fassung maßgeblich.</p>
     </section>
 
-    <hr>
 
-    <section id="it" lang="it">
+    <section data-lang="it" lang="it">
       <p class="eyebrow">Driptime</p>
       <h1>Informativa sulla privacy</h1>
       <p class="updated">Ultimo aggiornamento: 23 novembre 2026</p>
@@ -226,9 +232,8 @@
       <p class="updated">In caso di differenze tra le versioni, prevale la versione giapponese.</p>
     </section>
 
-    <hr>
 
-    <section id="es" lang="es">
+    <section data-lang="es" lang="es">
       <p class="eyebrow">Driptime</p>
       <h1>Política de privacidad</h1>
       <p class="updated">Última actualización: 23 de noviembre de 2026</p>
@@ -266,9 +271,8 @@
       <p class="updated">En caso de diferencias entre las versiones, prevalece la versión japonesa.</p>
     </section>
 
-    <hr>
 
-    <section id="ko" lang="ko">
+    <section data-lang="ko" lang="ko">
       <p class="eyebrow">Driptime</p>
       <h1>개인정보 처리방침</h1>
       <p class="updated">최종 업데이트: 2026년 11월 23일</p>
@@ -307,8 +311,47 @@
     </section>
 
     <footer>
-      © 2026 Driptime ・ <a href="./index.html">サポート / Support</a>
+      © 2026 Driptime ・ <a id="other" href="./index.html">サポート / Support</a>
     </footer>
   </div>
+
+<script>
+  // 言語の切り替え(節に id を付けないのは、#de で開いたときにピルの下へ飛ばないため)。#ja のような URL の末尾、なければブラウザの言語、それもなければ英語。
+  (function () {
+    var codes = ["ja","en","fr","de","it","es","ko"];
+    var other = {"page":"./index.html","label":{"ja":"サポート","en":"Support","fr":"Assistance","de":"Support","it":"Assistenza","es":"Soporte","ko":"지원"}};
+    function pick() {
+      var h = location.hash.slice(1);
+      if (codes.indexOf(h) >= 0) return h;
+      var list = navigator.languages || [navigator.language || ''];
+      for (var i = 0; i < list.length; i++) {
+        var c = String(list[i]).slice(0, 2).toLowerCase();
+        if (codes.indexOf(c) >= 0) return c;
+      }
+      return 'en';
+    }
+    function show(lang) {
+      document.documentElement.classList.add('js');
+      document.documentElement.lang = lang;
+      var secs = document.querySelectorAll('section');
+      for (var i = 0; i < secs.length; i++) secs[i].classList.toggle('on', secs[i].dataset.lang === lang);
+      var pills = document.querySelectorAll('.pill');
+      for (var j = 0; j < pills.length; j++) pills[j].setAttribute('aria-current', pills[j].dataset.lang === lang ? 'true' : 'false');
+      var h1 = document.querySelector('section.on h1');
+      if (h1) document.title = 'Driptime – ' + h1.textContent;
+      var a = document.getElementById('other');
+      if (a) { a.href = other.page + '#' + lang; a.textContent = other.label[lang]; }
+    }
+    document.addEventListener('click', function (e) {
+      var p = e.target.closest && e.target.closest('.pill');
+      if (!p) return;
+      e.preventDefault();
+      history.replaceState(null, '', '#' + p.dataset.lang);
+      show(p.dataset.lang);
+    });
+    window.addEventListener('hashchange', function () { show(pick()); });
+    show(pick());
+  })();
+</script>
 </body>
 </html>

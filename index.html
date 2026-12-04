@@ -28,56 +28,65 @@
   .contact a { font-weight: 700; }
   .note { color: var(--muted); font-size: 14px; }
   .q { font-weight: 700; margin: 20px 0 4px; }
-  hr { border: 0; border-top: 1px solid var(--line); margin: 56px 0 40px; }
   footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+
+  /* 言語のピル(押すとその言語だけを出す)。JS が無いときは全部の言語を縦に並べる */
+  nav.lang { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 28px; }
+  .pill { display: inline-block; padding: 5px 12px; border: 1px solid var(--line); border-radius: 999px; font-size: 13px; font-weight: 700; text-decoration: none; color: var(--text); background: var(--bg); }
+  .pill[aria-current="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+  section + section { border-top: 1px solid var(--line); margin-top: 56px; padding-top: 40px; }
+  .js section { display: none; }
+  .js section.on { display: block; border-top: 0; margin-top: 0; padding-top: 0; }
 </style>
 </head>
 <body>
   <div class="wrap">
     <!-- アイコンと同じ形(上寄りの丸1つ) -->
     <svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" style="fill: var(--card)"/><circle cx="50" cy="36" r="24" style="fill: var(--text)"/></svg>
-    <p class="eyebrow">Driptime</p>
-    <h1>サポート</h1>
-    <nav class="lang"><a href="#en">English</a> ・ <a href="#fr">Français</a> ・ <a href="#de">Deutsch</a> ・ <a href="#it">Italiano</a> ・ <a href="#es">Español</a> ・ <a href="#ko">한국어</a></nav>
+    <nav class="lang" aria-label="Language"><a class="pill" href="#ja" data-lang="ja" lang="ja">日本語</a><a class="pill" href="#en" data-lang="en" lang="en">English</a><a class="pill" href="#fr" data-lang="fr" lang="fr">Français</a><a class="pill" href="#de" data-lang="de" lang="de">Deutsch</a><a class="pill" href="#it" data-lang="it" lang="it">Italiano</a><a class="pill" href="#es" data-lang="es" lang="es">Español</a><a class="pill" href="#ko" data-lang="ko" lang="ko">한국어</a></nav>
 
-    <p>Driptime(残り時間を液体の量で見せるタイマーとポモドーロのアプリ)をご利用いただきありがとうございます。ご質問・不具合のご報告・ご要望は、下記までお気軽にご連絡ください。</p>
+    <section data-lang="ja" lang="ja">
+      <p class="eyebrow">Driptime</p>
+      <h1>サポート</h1>
 
-    <div class="contact">
+      <p>Driptime(残り時間を液体の量で見せるタイマーとポモドーロのアプリ)をご利用いただきありがとうございます。ご質問・不具合のご報告・ご要望は、下記までお気軽にご連絡ください。</p>
+
+      <div class="contact">
       お問い合わせ: <a href="mailto:chisato.dev.inc@gmail.com">chisato.dev.inc@gmail.com</a><br>
       <span class="note">返信までに数日いただく場合があります。アプリの「設定」→「アプリ情報」→「フィードバックを送信」からも送れます。</span>
-    </div>
+      </div>
 
-    <h2>よくある質問</h2>
+      <h2>よくある質問</h2>
 
-    <p class="q">Q. 残り時間はどのように決まりますか？</p>
-    <p>日は今日の終わり(午前0時)まで、週・月・年はそれぞれの終わりまでの残りです。週の始まり(日曜・月曜)は「設定」で選べます。一生は、生まれた年と月、想定する寿命から計算します。</p>
+      <p class="q">Q. 残り時間はどのように決まりますか？</p>
+      <p>日は今日の終わり(午前0時)まで、週・月・年はそれぞれの終わりまでの残りです。週の始まり(日曜・月曜)は「設定」で選べます。一生は、生まれた年と月、想定する寿命から計算します。</p>
 
-    <p class="q">Q. 「一生」の残りが表示されません</p>
-    <p>「設定」→「年齢」で、生まれた年と月を設定してください。想定する寿命も「設定」で変えられます。</p>
+      <p class="q">Q. 「一生」の残りが表示されません</p>
+      <p>「設定」→「年齢」で、生まれた年と月を設定してください。想定する寿命も「設定」で変えられます。</p>
 
-    <p class="q">Q. ポモドーロの通知が届きません</p>
-    <p>iPhone の「設定」→「通知」→「Driptime」で、通知が許可されているか確かめてください。効果音はマナーモードのときは鳴りません。</p>
+      <p class="q">Q. ポモドーロの通知が届きません</p>
+      <p>iPhone の「設定」→「通知」→「Driptime」で、通知が許可されているか確かめてください。効果音はマナーモードのときは鳴りません。</p>
 
-    <p class="q">Q. 記録はほかの端末と同期されますか？</p>
-    <p>記録と設定は、お使いの端末の中だけに保存されます。アプリを削除すると記録も削除されますのでご注意ください。</p>
+      <p class="q">Q. 記録はほかの端末と同期されますか？</p>
+      <p>記録と設定は、お使いの端末の中だけに保存されます。アプリを削除すると記録も削除されますのでご注意ください。</p>
 
-    <p class="q">Q. Driptime Pro とは？</p>
-    <p>月額のサブスクリプションか買い切りで購入すると、次の機能が使えます。購入は、アプリの「設定」の一番上の「Driptime Pro」から行えます。</p>
-    <p>・タイマーの集中・休憩の時間を変える、大休憩を入れる<br>
+      <p class="q">Q. Driptime Pro とは？</p>
+      <p>月額のサブスクリプションか買い切りで購入すると、次の機能が使えます。購入は、アプリの「設定」の一番上の「Driptime Pro」から行えます。</p>
+      <p>・タイマーの集中・休憩の時間を変える、大休憩を入れる<br>
       ・タイマーを15個まで作る(無料では3個まで)<br>
       ・1日の目標の集中時間を決める<br>
       ・効果音を選ぶ<br>
       ・ホーム画面とロック画面のウィジェット</p>
 
-    <p class="q">Q. 購入を復元したい</p>
-    <p>「設定」→「Driptime Pro」→「購入を復元」から、いつでも復元できます。</p>
+      <p class="q">Q. 購入を復元したい</p>
+      <p>「設定」→「Driptime Pro」→「購入を復元」から、いつでも復元できます。</p>
 
-    <p class="q">Q. 月額プランを解約したい</p>
-    <p>「設定」→「Driptime Pro」→「サブスクリプションを管理」か、iPhone の「設定」→ 自分の名前 →「サブスクリプション」から解約できます。期間が終わる24時間以上前に解約すると、次の更新は行われません。</p>
+      <p class="q">Q. 月額プランを解約したい</p>
+      <p>「設定」→「Driptime Pro」→「サブスクリプションを管理」か、iPhone の「設定」→ 自分の名前 →「サブスクリプション」から解約できます。期間が終わる24時間以上前に解約すると、次の更新は行われません。</p>
 
-    <hr>
+    </section>
 
-    <section id="en" lang="en">
+    <section data-lang="en" lang="en">
       <p class="eyebrow">Driptime</p>
       <h1>Support</h1>
 
@@ -117,9 +126,8 @@
       <p>Go to Settings → Driptime Pro → Manage Subscription, or open the iPhone Settings app → your name → Subscriptions. If you cancel at least 24 hours before the end of the current period, it won't renew.</p>
     </section>
 
-    <hr>
 
-    <section id="fr" lang="fr">
+    <section data-lang="fr" lang="fr">
       <p class="eyebrow">Driptime</p>
       <h1>Assistance</h1>
 
@@ -159,9 +167,8 @@
       <p>Allez dans Réglages → Driptime Pro → Gérer l’abonnement, ou ouvrez l’app Réglages de l’iPhone → votre nom → Abonnements. Si vous résiliez au moins 24 heures avant la fin de la période en cours, l’abonnement ne sera pas renouvelé.</p>
     </section>
 
-    <hr>
 
-    <section id="de" lang="de">
+    <section data-lang="de" lang="de">
       <p class="eyebrow">Driptime</p>
       <h1>Support</h1>
 
@@ -201,9 +208,8 @@
       <p>Öffne Einstellungen → Driptime Pro → Abo verwalten, oder die iPhone-App „Einstellungen“ → dein Name → Abonnements. Wenn du mindestens 24 Stunden vor Ende des laufenden Zeitraums kündigst, verlängert es sich nicht.</p>
     </section>
 
-    <hr>
 
-    <section id="it" lang="it">
+    <section data-lang="it" lang="it">
       <p class="eyebrow">Driptime</p>
       <h1>Assistenza</h1>
 
@@ -243,9 +249,8 @@
       <p>Vai in Impostazioni → Driptime Pro → Gestisci abbonamento, oppure apri l’app Impostazioni dell’iPhone → il tuo nome → Abbonamenti. Se disdici almeno 24 ore prima della fine del periodo in corso, non verrà rinnovato.</p>
     </section>
 
-    <hr>
 
-    <section id="es" lang="es">
+    <section data-lang="es" lang="es">
       <p class="eyebrow">Driptime</p>
       <h1>Soporte</h1>
 
@@ -285,9 +290,8 @@
       <p>Ve a Ajustes → Driptime Pro → Gestionar suscripción, o abre la app Ajustes del iPhone → tu nombre → Suscripciones. Si cancelas al menos 24 horas antes del final del periodo actual, no se renovará.</p>
     </section>
 
-    <hr>
 
-    <section id="ko" lang="ko">
+    <section data-lang="ko" lang="ko">
       <p class="eyebrow">Driptime</p>
       <h1>지원</h1>
 
@@ -328,8 +332,47 @@
     </section>
 
     <footer>
-      © 2026 Driptime ・ <a href="./privacy.html">プライバシーポリシー / Privacy Policy</a>
+      © 2026 Driptime ・ <a id="other" href="./privacy.html">プライバシーポリシー / Privacy Policy</a>
     </footer>
   </div>
+
+<script>
+  // 言語の切り替え(節に id を付けないのは、#de で開いたときにピルの下へ飛ばないため)。#ja のような URL の末尾、なければブラウザの言語、それもなければ英語。
+  (function () {
+    var codes = ["ja","en","fr","de","it","es","ko"];
+    var other = {"page":"./privacy.html","label":{"ja":"プライバシーポリシー","en":"Privacy Policy","fr":"Politique de confidentialité","de":"Datenschutzerklärung","it":"Informativa sulla privacy","es":"Política de privacidad","ko":"개인정보 처리방침"}};
+    function pick() {
+      var h = location.hash.slice(1);
+      if (codes.indexOf(h) >= 0) return h;
+      var list = navigator.languages || [navigator.language || ''];
+      for (var i = 0; i < list.length; i++) {
+        var c = String(list[i]).slice(0, 2).toLowerCase();
+        if (codes.indexOf(c) >= 0) return c;
+      }
+      return 'en';
+    }
+    function show(lang) {
+      document.documentElement.classList.add('js');
+      document.documentElement.lang = lang;
+      var secs = document.querySelectorAll('section');
+      for (var i = 0; i < secs.length; i++) secs[i].classList.toggle('on', secs[i].dataset.lang === lang);
+      var pills = document.querySelectorAll('.pill');
+      for (var j = 0; j < pills.length; j++) pills[j].setAttribute('aria-current', pills[j].dataset.lang === lang ? 'true' : 'false');
+      var h1 = document.querySelector('section.on h1');
+      if (h1) document.title = 'Driptime – ' + h1.textContent;
+      var a = document.getElementById('other');
+      if (a) { a.href = other.page + '#' + lang; a.textContent = other.label[lang]; }
+    }
+    document.addEventListener('click', function (e) {
+      var p = e.target.closest && e.target.closest('.pill');
+      if (!p) return;
+      e.preventDefault();
+      history.replaceState(null, '', '#' + p.dataset.lang);
+      show(p.dataset.lang);
+    });
+    window.addEventListener('hashchange', function () { show(pick()); });
+    show(pick());
+  })();
+</script>
 </body>
 </html>
