@@ -16,7 +16,7 @@
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Segoe UI", Meiryo, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
     line-height: 1.8; -webkit-font-smoothing: antialiased;
   }
-  .wrap { max-width: 720px; margin: 0 auto; padding: 48px 22px 80px; }
+  .wrap { position: relative; max-width: 720px; margin: 0 auto; padding: 48px 22px 80px; }
   .mark { width: 44px; height: 44px; border-radius: 10px; background: var(--card); display: block; margin: 0 0 16px; }
   .eyebrow { color: var(--muted); font-weight: 700; letter-spacing: .08em; font-size: 13px; margin: 0 0 4px; }
   h1 { font-size: 28px; margin: 0 0 20px; letter-spacing: -.01em; }
@@ -32,7 +32,7 @@
 
   /* 言語のボタン(今の言語を出し、押すと一覧から選ぶ。iPhone では純正の選択の一覧が出る)。JS が無いときはボタンを出さず、全部の言語を縦に並べる */
   .langpick { display: none; position: relative; margin: 0 0 28px; }
-  .js .langpick { display: inline-block; }
+  .js .langpick { display: block; position: absolute; top: 40px; right: 22px; margin: 0; }
   .langpick select { -webkit-appearance: none; appearance: none; font: inherit; font-size: 15px; font-weight: 700; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 7px 38px 7px 16px; cursor: pointer; }
   .langpick::after { content: ""; position: absolute; right: 16px; top: 50%; width: 7px; height: 7px; margin-top: -6px; border-right: 2px solid var(--text); border-bottom: 2px solid var(--text); transform: rotate(45deg); pointer-events: none; }
   section + section { border-top: 1px solid var(--line); margin-top: 56px; padding-top: 40px; }
