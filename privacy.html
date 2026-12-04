@@ -27,10 +27,11 @@
   .card { border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; background: var(--card); }
   footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
 
-  /* 言語のピル(押すとその言語だけを出す)。JS が無いときは全部の言語を縦に並べる */
-  nav.lang { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 28px; }
-  .pill { display: inline-block; padding: 5px 12px; border: 1px solid var(--line); border-radius: 999px; font-size: 13px; font-weight: 700; text-decoration: none; color: var(--text); background: var(--bg); }
-  .pill[aria-current="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+  /* 言語のボタン(今の言語を出し、押すと一覧から選ぶ。iPhone では純正の選択の一覧が出る)。JS が無いときはボタンを出さず、全部の言語を縦に並べる */
+  .langpick { display: none; position: relative; margin: 0 0 28px; }
+  .js .langpick { display: inline-block; }
+  .langpick select { -webkit-appearance: none; appearance: none; font: inherit; font-size: 15px; font-weight: 700; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 7px 38px 7px 16px; cursor: pointer; }
+  .langpick::after { content: ""; position: absolute; right: 16px; top: 50%; width: 7px; height: 7px; margin-top: -6px; border-right: 2px solid var(--text); border-bottom: 2px solid var(--text); transform: rotate(45deg); pointer-events: none; }
   section + section { border-top: 1px solid var(--line); margin-top: 56px; padding-top: 40px; }
   .js section { display: none; }
   .js section.on { display: block; border-top: 0; margin-top: 0; padding-top: 0; }
@@ -38,7 +39,7 @@
 </head>
 <body>
   <div class="wrap">
-    <nav class="lang" aria-label="Language"><a class="pill" href="#ja" data-lang="ja" lang="ja">日本語</a><a class="pill" href="#en" data-lang="en" lang="en">English</a><a class="pill" href="#fr" data-lang="fr" lang="fr">Français</a><a class="pill" href="#de" data-lang="de" lang="de">Deutsch</a><a class="pill" href="#it" data-lang="it" lang="it">Italiano</a><a class="pill" href="#es" data-lang="es" lang="es">Español</a><a class="pill" href="#ko" data-lang="ko" lang="ko">한국어</a></nav>
+    <label class="langpick"><select id="lang" aria-label="Language / 言語"><option value="ja" lang="ja">日本語</option><option value="en" lang="en">English</option><option value="fr" lang="fr">Français</option><option value="de" lang="de">Deutsch</option><option value="it" lang="it">Italiano</option><option value="es" lang="es">Español</option><option value="ko" lang="ko">한국어</option></select></label>
 
     <section data-lang="ja" lang="ja">
       <p class="eyebrow">Driptime</p>
@@ -335,19 +336,16 @@
       document.documentElement.lang = lang;
       var secs = document.querySelectorAll('section');
       for (var i = 0; i < secs.length; i++) secs[i].classList.toggle('on', secs[i].dataset.lang === lang);
-      var pills = document.querySelectorAll('.pill');
-      for (var j = 0; j < pills.length; j++) pills[j].setAttribute('aria-current', pills[j].dataset.lang === lang ? 'true' : 'false');
+      var sel = document.getElementById('lang');
+      if (sel) sel.value = lang;
       var h1 = document.querySelector('section.on h1');
       if (h1) document.title = 'Driptime – ' + h1.textContent;
       var a = document.getElementById('other');
       if (a) { a.href = other.page + '#' + lang; a.textContent = other.label[lang]; }
     }
-    document.addEventListener('click', function (e) {
-      var p = e.target.closest && e.target.closest('.pill');
-      if (!p) return;
-      e.preventDefault();
-      history.replaceState(null, '', '#' + p.dataset.lang);
-      show(p.dataset.lang);
+    document.getElementById('lang').addEventListener('change', function (e) {
+      history.replaceState(null, '', '#' + e.target.value);
+      show(e.target.value);
     });
     window.addEventListener('hashchange', function () { show(pick()); });
     show(pick());
